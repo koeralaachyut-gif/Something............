@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Grishu 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    overflow: hidden;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+}
+
+/* ================= PASSCODE SCREEN ================= */
+#lockScreen {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to bottom, #1c1c1e, #000);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.title {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+#codeInput {
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    border-radius: 25px;
+    border: none;
+    background: #0a84ff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.error {
+    color: red;
+    margin-top: 10px;
+}
+
+.shake {
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+    0% {transform: translateX(0);}
+    25% {transform: translateX(-10px);}
+    50% {transform: translateX(10px);}
+    75% {transform: translateX(-10px);}
+    100% {transform: translateX(0);}
+}
+
+/* ================= LOCK SCREEN ================= */
+#iosLock {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1520975922284-7c6d0f8d1d0f') center/cover;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9998;
+}
+
+.time {
+    font-size: 60px;
+}
+
+.date {
+    font-size: 20px;
+}
+
+.swipe {
+    position: absolute;
+    bottom: 60px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-10px);}
+}
+
+/* ================= SCREENS ================= */
+.screen {
+    height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    font-size: 40px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.1);}
+    100% {transform: scale(1);}
+}
+
+.message {
+    max-width: 80%;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* balloons */
+.balloon {
+    position: absolute;
+    width: 30px;
+    height: 40px;
+    border-radius: 50%;
+    animation: float 6s infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    color: red;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-10vh);}
+    100% {transform: translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+    <source src="happy-birthday-piano.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔐 PASSCODE SCREEN -->
+<div id="lockScreen">
+    <div class="title">Enter Passcode</div>
+    <input type="password" id="codeInput" placeholder="Enter Passcode">
+    <button onclick="checkPass()">Unlock</button>
+    <div class="error" id="error"></div>
+</div>
+
+<!-- 📱 iOS LOCK SCREEN -->
+<div id="iosLock">
+    <div class="time" id="time">00:00</div>
+    <div class="date">16 Jestha, 2083</div>
+    <div class="swipe">⬆ Swipe Up</div>
+</div>
+
+<!-- ❤️ SCREEN 1 -->
+<div id="s1" class="screen">
+    <h1>❤️ Something Special is Waiting ❤️</h1>
+    <button onclick="next1()">Click Here</button>
+</div>
+
+<!-- ⏰ SCREEN 2 -->
+<div id="s2" class="screen">
+    
+    <h2>⏰ 16 Jestha, 2083</h2>
+
+    <h1 style="color: #fff; font-size: 32px; margin: 10px 0; animation: pulse 1.5s infinite;">
+        🎉 It's Your Birthday !!!! 🎉
+    </h1>
+
+    <p style="font-size:18px;">
+        🔔 Birthday vibes are ringing...
+    </p>
+
+    <button onclick="next2()">Open Message</button>
+
+</div>
+
+<!-- 💌 FINAL -->
+<div id="s3" class="screen">
+
+    <h1>🎉 Happy Birthday, Beautiful 🎈</h1>
+
+    <div class="message">
+        On this special day, I just want to tell you that<br>
+        you are one of the most wonderful people I have ever met.<br><br>
+
+        Your smile has a way of making ordinary days feel special,<br>
+        and your kindness makes you even more beautiful.<br><br>
+
+        May this year bring you endless happiness,<br>
+        good health, success, and all the dreams<br>
+        your heart wishes for.<br><br>
+
+        Thank you for being such a lovely person.<br><br>
+
+        ❤️ Once Again, Happy Birthday ❤️<br><br>
+
+        — Someone who secretly admires you 🌹
+    </div>
+
+</div>
+</div>
+
+<script>
+
+/* PASSCODE */
+function checkPass(){
+    let input = document.getElementById("codeInput").value;
+
+    if(input.toLowerCase() === "grishu"){
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("iosLock").style.display = "flex";
+    } else {
+        document.getElementById("error").innerText = "Wrong Passcode ❌";
+        document.getElementById("lockScreen").classList.add("shake");
+        setTimeout(()=>document.getElementById("lockScreen").classList.remove("shake"),300);
+    }
+}
+
+/* CLOCK */
+setInterval(()=>{
+    let d = new Date();
+    document.getElementById("time").innerText =
+    d.getHours().toString().padStart(2,'0') + ":" +
+    d.getMinutes().toString().padStart(2,'0');
+},1000);
+
+/* SWIPE */
+setTimeout(()=>{
+    document.getElementById("iosLock").onclick = function(){
+        document.getElementById("iosLock").style.display = "none";
+        document.getElementById("s1").style.display = "flex";
+
+        let music = document.getElementById("music");
+        music.volume = 0.6;
+        music.play();
+    }
+},1000);
+
+/* FLOW */
+function next1(){
+    document.getElementById("s1").style.display = "none";
+    document.getElementById("s2").style.display = "flex";
+}
+
+function next2(){
+    document.getElementById("s2").style.display = "none";
+    document.getElementById("s3").style.display = "flex";
+}
+
+/* EFFECTS */
+for(let i=0;i<15;i++){
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*100+"vw";
+    b.style.background=["#ff4d6d","#ffd166","#06d6a0","#118ab2"][Math.floor(Math.random()*4)];
+    document.body.appendChild(b);
+}
+
+for(let i=0;i<20;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+}
+
+</script>
+
+</body>
+</html>
